@@ -56,6 +56,8 @@ jobs:
         run: gh release create "v0.1.${GITHUB_RUN_NUMBER}" Capture.apk --title "Capture 0.1.${GITHUB_RUN_NUMBER}" --notes "Built from ${GITHUB_SHA}."
 
   film:
+    # After the APK job, so the two don't hit Maven Central at once (it rate-limits) and the Gradle cache is warm.
+    needs: apk
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

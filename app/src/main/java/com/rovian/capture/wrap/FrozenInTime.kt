@@ -521,7 +521,8 @@ private fun MomentsCard(w: YearWrap, t: Float) = Ground(WrapColors.Night) {
                 rotationZ = rot * deal; rotationY = angle; cameraDistance = 14f * density
                 alpha = ease(t, 0.7f + i * 0.22f, 0.12f)
             }) {
-                if (angle > 90f) Box(Modifier.fillMaxSize().clip(RoundedCornerShape(18.dp)).background(WrapColors.Lime), contentAlignment = Alignment.Center) {
+                // The back of the card: drawn mirrored so it reads the right way round while it faces you.
+                if (angle > 90f) Box(Modifier.fillMaxSize().graphicsLayer { scaleX = -1f }.clip(RoundedCornerShape(18.dp)).background(WrapColors.Lime), contentAlignment = Alignment.Center) {
                     Text("FROZEN\nIN TIME", style = heavy(22.sp, WrapColors.Ink), textAlign = TextAlign.Center)
                 } else {
                     Snap(p, Modifier.fillMaxSize(), corner = 18.dp)

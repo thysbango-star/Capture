@@ -221,7 +221,7 @@ class CaptureFilm {
                     repeat(5) { k -> c.drawCircle(x + cos(k * 1.256f) * s, y + sin(k * 1.256f) * s, s * 0.7f, p) } } }
             4 -> { grad(0f, h * 0.4f, 0xFFFFD6A0.toInt(), 0xFFFFB878.toInt()); ridge(h * 0.5f, 90f, 0xFFE9A15A.toInt()); ridge(h * 0.68f, 80f, 0xFFD98B43.toInt()); ridge(h * 0.86f, 60f, 0xFFC0702E.toInt()) }
             5 -> { grad(0f, h.toFloat(), 0xFF1E3B2C.toInt(), 0xFF0F2018.toInt()); p.color = 0x22FFF4C2; repeat(6) { k -> val path = Path().apply { moveTo(w * 0.2f + k * 40, 0f); lineTo(w * 0.1f + k * 90, h.toFloat()); lineTo(w * 0.2f + k * 90, h.toFloat()); close() }; c.drawPath(path, p) }
-                repeat(14) { p.color = 0xFF0A1710.toInt(); c.drawRect(r.nextFloat() * w, 0f, 0f + r.nextFloat() * w + 18, h.toFloat(), p) } }
+                repeat(14) { p.color = 0xFF0A1710.toInt(); val x = r.nextFloat() * w; c.drawRect(x, 0f, x + 10f + r.nextFloat() * 16f, h.toFloat(), p) } }
             6 -> { grad(0f, h * 0.45f, 0xFF7FD3FF.toInt(), 0xFFCDEFFF.toInt()); grad(h * 0.45f, h * 0.62f, 0xFF2BA3C9.toInt(), 0xFF7FD6E8.toInt()); grad(h * 0.62f, h.toFloat(), 0xFFF6DDB0.toInt(), 0xFFE9C58A.toInt())
                 p.color = 0xFFFF5A5A.toInt(); c.drawArc(w * 0.55f, h * 0.55f, w * 0.85f, h * 0.7f, 180f, 180f, true, p); p.color = 0xFF5A4030.toInt(); c.drawRect(w * 0.695f, h * 0.62f, w * 0.705f, h * 0.82f, p) }
             else -> { grad(0f, h.toFloat(), 0xFFF3E1D2.toInt(), 0xFFE2C2AA.toInt()); listOf(Triple(0.35f, 0.4f, 0xFFFFFFFF), Triple(0.68f, 0.6f, 0xFFFFFFFF), Triple(0.3f, 0.75f, 0xFFFFFFFF)).forEach { (x, y, col) ->

@@ -277,8 +277,9 @@ private fun FitHeavy(text: String, color: Color, max: TextUnit, modifier: Modifi
     BoxWithConstraints(modifier) {
         val px = with(LocalDensity.current) { maxWidth.toPx() }
         val longest = text.lines().maxOf { it.length }.coerceAtLeast(1)
-        val fit = with(LocalDensity.current) { (px / (longest * 0.6f)).toSp() }
-        Text(text, style = heavy(if (fit < max) fit else max, color), textAlign = align, modifier = Modifier.fillMaxWidth())
+        // Inter Black capitals run about 0.72 em wide; size so the longest line fits without breaking a word.
+        val fit = with(LocalDensity.current) { (px / (longest * 0.72f)).toSp() }
+        Text(text, style = heavy(if (fit < max) fit else max, color), textAlign = align, maxLines = text.lines().size, softWrap = false, modifier = Modifier.fillMaxWidth())
     }
 }
 

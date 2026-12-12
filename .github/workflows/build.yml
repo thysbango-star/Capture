@@ -1,8 +1,7 @@
 name: Build Capture
 
-# Every push builds the APK (and checks the code). With the CAPTURE_KEY_PASSWORD secret and a keystore at
-# signing/capture.jks, a push to main also publishes a signed Capture.apk as a GitHub release, which the Rovian
-# installer picks up. The film job records the app's screens from the real code and publishes them to the
+# Every push builds the APK (and checks the code). A push to main also publishes Capture.apk as a GitHub release,
+# which the Rovian installer picks up (signed with the release key when signing/capture.jks and its password exist). The film job records the app's screens from the real code and publishes them to the
 # `film` branch.
 on:
   push:
@@ -50,10 +49,17 @@ jobs:
           name: Capture-apk
           path: Capture.apk
       - name: Release
-        if: steps.sign.outputs.signed == 'true' && github.ref == 'refs/heads/main'
+        # Every push to main publishes a release, so the app can be downloaded and the Rovian installer can offer it.
+        # Without a signing key it's signed with the build's debug key, as Forma's APK is: it installs directly, but a
+        # newer build won't install over an older one until a fixed key is set (signing/*.jks + the password secret).
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "v0.1.${GITHUB_RUN_NUMBER}" Capture.apk --title "Capture 0.1.${GITHUB_RUN_NUMBER}" --notes "Built from ${GITHUB_SHA}."
+          SIGNED: ${{ steps.sign.outputs.signed }}
+        run: |
+          if [ "$SIGNED" = "true" ]; then note="Signed with the Capture release key."; else note="Signed with a build key for now: if an older Capture won't update, uninstall it first."; fi
+          gh release create "v0.1.${GITHUB_RUN_NUMBER}" Capture.apk --title "Capture 0.1.${GITHUB_RUN_NUMBER}" --latest \
+            --notes "Download **Capture.apk** on your Android phone (Android 10+), open it, and allow installs from your browser if asked. ${note} Built from ${GITHUB_SHA}."
 
   film:
     # After the APK job, so the two don't hit Maven Central at once (it rate-limits) and the Gradle cache is warm.

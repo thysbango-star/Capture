@@ -1,0 +1,96 @@
+name: Build Capture
+
+# Every push builds the APK (and checks the code). With the CAPTURE_KEY_PASSWORD secret and a keystore at
+# signing/capture.jks, a push to main also publishes a signed Capture.apk as a GitHub release, which the Rovian
+# installer picks up. The film job records the app's screens from the real code and publishes them to the
+# `film` branch.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Android SDK licences
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: Signing key
+        id: sign
+        env:
+          CAPTURE_KEY_PASSWORD: ${{ secrets.CAPTURE_KEY_PASSWORD }}
+        run: |
+          if [ -n "$CAPTURE_KEY_PASSWORD" ] && [ -f signing/capture.jks ]; then
+            echo "CAPTURE_KEYSTORE=$GITHUB_WORKSPACE/signing/capture.jks" >> "$GITHUB_ENV"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No signing key yet: building to check the code; nothing is published."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build
+        env:
+          CAPTURE_KEY_PASSWORD: ${{ secrets.CAPTURE_KEY_PASSWORD }}
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease 2>&1 | tee build.log
+          cp app/build/outputs/apk/release/app-release.apk Capture.apk
+          ls -la Capture.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Capture-apk
+          path: Capture.apk
+      - name: Release
+        if: steps.sign.outputs.signed == 'true' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v0.1.${GITHUB_RUN_NUMBER}" Capture.apk --title "Capture 0.1.${GITHUB_RUN_NUMBER}" --notes "Built from ${GITHUB_SHA}."
+
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Android SDK licences
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Record
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:testDebugUnitTest --tests 'com.rovian.capture.CaptureFilm' -Pfilm -Pffmpeg="$(which ffmpeg)" 2>&1 | tee film.log
+          ls -la build/film | head -40
+      - name: Save log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capture-film-log
+          path: |
+            film.log
+            app/build/reports/tests
+      - name: Publish to the film branch
+        if: always()
+        run: |
+          mkdir -p /tmp/film
+          cp build/film/*.mp4 build/film/still-*.png /tmp/film/ 2>/dev/null || true
+          tail -c 60000 film.log > /tmp/film/film.log || true
+          cd /tmp/film
+          git init -q -b film
+          git config user.name "Capture CI"; git config user.email "ci@rovian.local"
+          git add . && git commit -q -m "Film from ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" film

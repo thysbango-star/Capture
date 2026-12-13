@@ -18,6 +18,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
+import com.rovian.capture.account.CaptureCloud
+import com.rovian.capture.account.RovianIdError
 import com.rovian.capture.data.LibraryPictures
 import com.rovian.capture.data.LocalPictures
 import com.rovian.capture.data.MediaLibrary
@@ -29,6 +31,8 @@ class MainActivity : ComponentActivity() {
     private var photos by mutableStateOf<List<Photo>?>(null)
     private var granted by mutableStateOf(false)
     private var partial by mutableStateOf(false)
+    private var authMessage by mutableStateOf<String?>(null)
+    private var openCloud by mutableStateOf(0)
     private lateinit var library: MediaLibrary
 
     private val ask = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { refresh() }
@@ -43,8 +47,23 @@ class MainActivity : ComponentActivity() {
             CompositionLocalProvider(LocalPictures provides pictures) {
                 CaptureApp(photos, granted, partial, clock, onAllow = { ask.launch(wanted()) }, onCamera = {
                     runCatching { startActivity(Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA)) }
-                })
+                }, authMessage = authMessage, openCloud = openCloud)
             }
+        }
+        handle(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); handle(intent) }
+
+    /** Rovian ID sends you back to capture://auth/callback after you sign in. */
+    private fun handle(intent: Intent?) {
+        val data = intent?.data ?: return
+        val cloud = CaptureCloud.get(this)
+        if (!cloud.id.isCallback(data)) return
+        setIntent(Intent(intent).setData(null))
+        openCloud++
+        lifecycleScope.launch {
+            authMessage = try { cloud.id.complete(data); cloud.refresh(); null } catch (e: RovianIdError) { e.userMessage }
         }
     }
 

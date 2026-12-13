@@ -69,7 +69,7 @@ import kotlin.random.Random
 
 /**
  * Records Capture from the real screens, frame by frame at 30 fps, on a phone-sized stage: onboarding, My Albums,
- * an album, the editor's dial (driven by a real drag), and Frozen in Time from its intro to the share card.
+ * an album, the editor's dial (driven by a real drag), Frozen in Time from its intro to the share card, and Vale backup.
  * The library is invented for the film: pictures drawn in code (no real photos), spread over a year.
  * Only runs with -Pfilm.
  */
@@ -88,6 +88,9 @@ class CaptureFilm {
     private var pager: PagerState? = null
     private var wrapPager: PagerState? = null
     private var scope: CoroutineScope? = null
+    private var cloudView by mutableStateOf<com.rovian.capture.ui.CloudView?>(null)
+    private var badge by mutableStateOf(com.rovian.capture.ui.CloudBadge.OFF)
+    private var withVale by mutableStateOf(false)
 
     private val year = 2026
     private val library: List<Photo> = sampleLibrary()
@@ -108,11 +111,13 @@ class CaptureFilm {
                 Box(Modifier.fillMaxSize()) {
                     when (scene) {
                         0 -> Onboarding(false, clock) {}
-                        1 -> AlbumsScreen(albums, library.take(3), setOf(albums[1].id), AlbumFilter.ALL, year, {}, {}, {}, {}, {}, {}, appear = (clock * 1.2f).coerceAtMost(1f))
+                        1 -> AlbumsScreen(if (withVale) albums + valeAlbum else albums, library.take(3), setOf(albums[1].id), AlbumFilter.ALL, year, {}, {}, {}, {}, {}, {},
+                            appear = (clock * 1.2f).coerceAtMost(1f), cloud = badge)
                         2 -> { val p = rememberPagerState { albums[0].items.size.coerceAtMost(400) }; pager = p; AlbumScreen(albums[0], {}, {}, {}, pager = p) }
                         3 -> EditorScreen(library.first { !it.video }, {}, {})
                         4 -> { val p = rememberPagerState { 3 }; wrapPager = p; WrapIntro(year, wrap.highlights, wrap, {}, {}, clock, pager = p) }
                         5 -> WrapStory(wrap, {}, {})
+                        6 -> cloudView?.let { com.rovian.capture.ui.CloudScreen(it, {}, {}, {}, {}, {}, {}) }
                     }
                     if (caption.isNotEmpty()) Column(Modifier.align(Alignment.TopCenter).padding(top = 64.dp)) {
                         Text(caption, color = Color.White, style = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 13.sp),
@@ -140,6 +145,37 @@ class CaptureFilm {
         // Each card plays for a while, then a tap moves on (the new card wipes in from the tap).
         repeat(9) { hold(3.6); tap(0.8f, 0.55f) }
         hold(4.0)
+        vale()
+    }
+
+    /** Vale with Rovian ID, as the screens show it. The account and numbers are invented for the film. */
+    private fun vale() {
+        val catherine = com.rovian.capture.account.RovianUser("film", "Catherine", "", null)
+        val me = com.rovian.capture.account.ValeMe("film", "", "Catherine", 18_400_000_000L, 1L shl 40)
+        val total = 642
+        go(1, "The cloud button opens Vale, Rovian's cloud storage"); badge = com.rovian.capture.ui.CloudBadge.OFF; hold(2.6)
+        cloudView = com.rovian.capture.ui.CloudView(null, null, total, 0, 0, com.rovian.capture.account.Backup.Idle, false, null)
+        go(6, "Sign in once, with your Rovian ID"); hold(3.0)
+        cloudView = cloudView!!.copy(user = catherine); caption = "Signed in: Vale checks what's already there"; hold(1.4)
+        cloudView = cloudView!!.copy(me = me, listed = true, backedUp = 220); hold(2.2)
+        caption = "Back up: straight into your own private storage"
+        val frames = (4.5 * fps).toInt()
+        for (f in 0 until frames) {
+            val k = f.toFloat() / frames
+            val done = (k * (total - 220)).toInt()
+            cloudView = cloudView!!.copy(backedUp = 220 + done, me = me.copy(usedBytes = me.usedBytes + done * 3_100_000L),
+                backup = com.rovian.capture.account.Backup.Working(done, total - 220, (k * (total - 220)) % 1f))
+            hold(1.0 / fps)
+        }
+        cloudView = cloudView!!.copy(backedUp = total, elsewhere = 36, backup = com.rovian.capture.account.Backup.Finished(total - 220, 0))
+        caption = "All backed up, and 36 from your other devices"; hold(3.2)
+        withVale = true; badge = com.rovian.capture.ui.CloudBadge.DONE
+        go(1, "They show here as an album, on every phone you sign in on"); hold(4.0)
+    }
+
+    private val valeAlbum by lazy {
+        com.rovian.capture.data.Album(com.rovian.capture.account.CaptureCloud.VALE_BUCKET, "In Vale",
+            library.filter { !it.video }.drop(40).take(36).map { it.copy(bucket = "In Vale", bucketId = com.rovian.capture.account.CaptureCloud.VALE_BUCKET) })
     }
 
     private fun go(s: Int, c: String) { scene = s; caption = c; clock = 0f }

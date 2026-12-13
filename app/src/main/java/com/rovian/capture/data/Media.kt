@@ -49,7 +49,7 @@ data class Album(
     val videos get() = items.count { it.video }
 }
 
-/** Reads the library through MediaStore. Nothing is copied or uploaded. */
+/** Reads the library through MediaStore. Nothing leaves the phone unless you back up to Vale. */
 class MediaLibrary(private val context: Context) {
 
     suspend fun load(): List<Photo> = withContext(Dispatchers.IO) {
@@ -125,6 +125,10 @@ class LibraryPictures(private val context: Context) : PictureSource {
         val bucket = if (px <= 320) 320 else if (px <= 720) 720 else 1600
         val key = "${photo.id}:$bucket"
         cache.get(key)?.let { return it }
+        // A photo kept in Vale (backed up from another device): fetched from your storage, not MediaStore.
+        com.rovian.capture.account.CaptureCloud.fileIdOf(photo)?.let { id ->
+            return com.rovian.capture.account.CaptureCloud.get(context).picture(id, bucket)?.asImageBitmap()?.also { cache.put(key, it) }
+        }
         return withContext(Dispatchers.IO) {
             runCatching {
                 val bmp: Bitmap = if (bucket <= 720 || photo.video) context.contentResolver.loadThumbnail(photo.uri, Size(bucket, bucket), null)

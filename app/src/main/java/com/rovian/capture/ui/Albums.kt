@@ -30,7 +30,10 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
-import androidx.compose.material.icons.rounded.MoreHoriz
+import androidx.compose.material.icons.rounded.Cloud
+import androidx.compose.material.icons.rounded.CloudDone
+import androidx.compose.material.icons.rounded.CloudQueue
+import androidx.compose.material.icons.rounded.CloudUpload
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Icon
@@ -56,6 +59,8 @@ import com.rovian.capture.design.Grow
 import com.rovian.capture.design.Rovian
 import com.rovian.capture.design.press
 
+enum class CloudBadge { OFF, WORKING, DONE, WAITING }
+
 enum class AlbumFilter(val label: String) { ALL("All"), RECENT("Recent"), VIDEOS("Videos"), PINNED("Pinned") }
 
 /** "My Albums", from the Capture design: memories along the top, round actions, filter chips, a grid of album cards. */
@@ -73,6 +78,8 @@ fun AlbumsScreen(
     onCamera: () -> Unit,
     onSearch: () -> Unit,
     appear: Float = 1f,
+    cloud: CloudBadge = CloudBadge.OFF,
+    onCloud: () -> Unit = {},
 ) {
     val now = System.currentTimeMillis()
     val shown = when (filter) {
@@ -103,7 +110,12 @@ fun AlbumsScreen(
                         }
                     }
                     Grow()
-                    CircleButton(Icons.Rounded.MoreHoriz, "More") {}
+                    // Vale: your Rovian cloud. The icon says whether this phone is backed up.
+                    CircleButton(
+                        when (cloud) { CloudBadge.OFF -> Icons.Rounded.CloudQueue; CloudBadge.WORKING -> Icons.Rounded.CloudUpload; CloudBadge.DONE -> Icons.Rounded.CloudDone; CloudBadge.WAITING -> Icons.Rounded.Cloud },
+                        when (cloud) { CloudBadge.OFF -> "Vale: sign in to back up"; CloudBadge.WORKING -> "Vale: backing up"; CloudBadge.DONE -> "Vale: all backed up"; CloudBadge.WAITING -> "Vale" },
+                        dark = cloud == CloudBadge.WORKING, onClick = onCloud,
+                    )
                 }
                 Spacer(Modifier.height(22.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {

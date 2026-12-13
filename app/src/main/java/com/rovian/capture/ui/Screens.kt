@@ -31,6 +31,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Search
@@ -102,7 +103,8 @@ fun Onboarding(partial: Boolean, clock: Float, onAllow: () -> Unit) {
 
 /** One photo, full screen: pinch to zoom; edit, share. A video opens in your video player. */
 @Composable
-fun Viewer(photo: Photo, onBack: () -> Unit, onEdit: () -> Unit) {
+fun Viewer(photo: Photo, onBack: () -> Unit, onEdit: () -> Unit, onSave: (() -> Unit)? = null) {
+    val inVale = photo.uri.scheme == "vale"
     val ctx = LocalContext.current
     val img = rememberPicture(photo, 1600)
     var scale by remember { mutableFloatStateOf(1f) }
@@ -111,7 +113,7 @@ fun Viewer(photo: Photo, onBack: () -> Unit, onEdit: () -> Unit) {
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         if (img != null) Image(img, null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().transformable(state)
             .graphicsLayer { scaleX = scale; scaleY = scale; translationX = pan.x; translationY = pan.y })
-        if (photo.video) Box(Modifier.align(Alignment.Center).size(76.dp).press {
+        if (photo.video && !inVale) Box(Modifier.align(Alignment.Center).size(76.dp).press {
             runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, photo.uri).setDataAndType(photo.uri, "video/*").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)) }
         }.clip(CircleShape).background(Color(0x66FFFFFF)), contentAlignment = Alignment.Center) {
             Icon(Icons.Rounded.PlayArrow, "Play", tint = Color.White, modifier = Modifier.size(40.dp))
@@ -126,8 +128,11 @@ fun Viewer(photo: Photo, onBack: () -> Unit, onEdit: () -> Unit) {
             }
         }
         Row(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(18.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (!photo.video) BlackPill("Edit", white = true, icon = Icons.Rounded.Edit, onClick = onEdit)
-            CircleButton(Icons.Rounded.Share, "Share", onColour = true, size = 54.dp) { share(ctx, photo) }
+            if (inVale) BlackPill("Save to this phone", white = true, icon = Icons.Rounded.Download) { onSave?.invoke() }
+            else {
+                if (!photo.video) BlackPill("Edit", white = true, icon = Icons.Rounded.Edit, onClick = onEdit)
+                CircleButton(Icons.Rounded.Share, "Share", onColour = true, size = 54.dp) { share(ctx, photo) }
+            }
         }
     }
 }

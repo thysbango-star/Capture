@@ -51,6 +51,9 @@ import com.rovian.capture.design.Grow
 import com.rovian.capture.design.Rovian
 import com.rovian.capture.design.TwoTone
 import com.rovian.capture.design.quietClick
+import com.rovian.capture.design.press
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.width
 
 /** What the Vale screen shows. Everything here comes from your Rovian ID and Vale; nothing is made up. */
 data class CloudView(
@@ -164,7 +167,7 @@ private fun BackupTile(v: CloudView, onBackUp: () -> Unit, onStop: () -> Unit) {
         }
         note?.let { Text(it, style = Rovian.small.copy(color = if (b is Backup.Stopped) Rovian.OrangeDeep else Rovian.Muted), modifier = Modifier.padding(top = 10.dp)) }
         Spacer(Modifier.height(14.dp))
-        if (b is Backup.Working) BlackPill("Pause backup", Modifier.fillMaxWidth(), white = true, icon = Icons.Rounded.Pause, onClick = onStop)
+        if (b is Backup.Working) SoftPill("Pause backup", Icons.Rounded.Pause, onClick = onStop)
         else if (v.listed && v.backedUp < v.onPhone) BlackPill("Back up ${v.onPhone - v.backedUp} to Vale", Modifier.fillMaxWidth(), icon = Icons.Rounded.CloudUpload, onClick = onBackUp)
     }
 }
@@ -179,3 +182,14 @@ fun Bar(k: Float) {
     }
 }
 
+/** A quiet pill for a second action inside a white tile: the canvas colour, so it still reads as a button. */
+@Composable
+private fun SoftPill(text: String, icon: androidx.compose.ui.graphics.vector.ImageVector? = null, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Row(
+        modifier.fillMaxWidth().height(54.dp).press(onClick).clip(CircleShape).background(Rovian.Canvas).padding(horizontal = 26.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center,
+    ) {
+        Text(text, style = Rovian.label.copy(color = Rovian.Ink, fontSize = 16.sp))
+        if (icon != null) { Spacer(Modifier.width(10.dp)); androidx.compose.material3.Icon(icon, null, tint = Rovian.Ink, modifier = Modifier.size(18.dp)) }
+    }
+}

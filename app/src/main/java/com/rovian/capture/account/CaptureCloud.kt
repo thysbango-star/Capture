@@ -54,6 +54,17 @@ class CaptureCloud private constructor(private val app: Context) {
     private val _problem = MutableStateFlow<String?>(null)
     val problem: StateFlow<String?> = _problem.asStateFlow()
 
+    private val prefs = app.getSharedPreferences("capture-cloud", Context.MODE_PRIVATE)
+    private val _auto = MutableStateFlow(prefs.getBoolean("auto", true))
+    /** Back up new photos by itself (on by default once you sign in). */
+    val auto: StateFlow<Boolean> = _auto.asStateFlow()
+    private val _mobileData = MutableStateFlow(prefs.getBoolean("mobileData", false))
+    /** Also back up on mobile data, not only on Wi-Fi. */
+    val mobileData: StateFlow<Boolean> = _mobileData.asStateFlow()
+
+    fun setAuto(on: Boolean) { prefs.edit().putBoolean("auto", on).apply(); _auto.value = on; AutoBackup.sync(app) }
+    fun setMobileData(on: Boolean) { prefs.edit().putBoolean("mobileData", on).apply(); _mobileData.value = on; AutoBackup.sync(app) }
+
     /** Starts Rovian ID sign-in in the browser. Returns a message to show if it couldn't start. */
     suspend fun signIn(ctx: Context): String? = try {
         val url = id.begin()
@@ -63,6 +74,7 @@ class CaptureCloud private constructor(private val app: Context) {
 
     fun signOut() {
         job?.cancel()
+        AutoBackup.cancel(app)
         id.signOut()
         _files.value = null; _me.value = null; _backup.value = Backup.Idle; _problem.value = null
     }
@@ -98,39 +110,55 @@ class CaptureCloud private constructor(private val app: Context) {
         }.sortedByDescending { it.taken }
     }
 
-    fun backUp(photos: List<Photo>) {
-        if (job?.isActive == true || id.user.value == null) return
-        job = scope.launch {
-            val have = try { vale.allFiles(SPACE).also { _files.value = it }.mapTo(HashSet()) { it.path } }
-            catch (e: ValeError) { _backup.value = Backup.Stopped(e.userMessage); return@launch }
-            val todo = photos.filter { pathOf(it) !in have }
-            var sent = 0; var failed = 0
-            for ((i, p) in todo.withIndex()) {
-                if (!isActive) break
-                _backup.value = Backup.Working(i, todo.size, 0f)
-                try {
-                    val size = sizeOf(p.uri)
-                    if (size == null || size > MAX_FILE) { failed++; continue }
-                    val mime = app.contentResolver.getType(p.uri) ?: if (p.video) "video/mp4" else "image/jpeg"
-                    val f = vale.upload(SPACE, pathOf(p), mime, size, { app.contentResolver.openInputStream(p.uri)!! }) { k ->
-                        _backup.value = Backup.Working(i, todo.size, k)
-                    }
-                    _files.value = (_files.value ?: emptyList()) + f
-                    sent++
-                } catch (e: ValeError) {
-                    when (e.status) {
-                        409 -> {}                                   // already there
-                        401, 413, 0 -> { _backup.value = Backup.Stopped(e.userMessage); refresh(); return@launch }
-                        else -> failed++
-                    }
-                } catch (e: Exception) { failed++ }
-            }
-            _backup.value = Backup.Finished(sent, failed)
-            refresh()
-        }
+    /** Starts a backup now, in the background (it carries on if you leave Capture). */
+    fun backUp(@Suppress("UNUSED_PARAMETER") photos: List<Photo> = emptyList()) {
+        if (id.user.value == null) return
+        AutoBackup.now(app)
     }
 
-    fun stop() { job?.cancel(); _backup.value = Backup.Idle }
+    /**
+     * Sends every photo and video on this phone that isn't in Vale yet, newest first, with when it was taken, its
+     * album and its size, so Vale can sort it by month and search it. Used by [BackupWorker].
+     * [onStep] hears (done, total) after each file. Returns how it ended.
+     */
+    suspend fun runBackup(onStep: suspend (Int, Int) -> Unit = { _, _ -> }): Backup = withContext(Dispatchers.IO) {
+        if (id.user.value == null) return@withContext Backup.Idle
+        val photos = runCatching { com.rovian.capture.data.MediaLibrary(app).load() }.getOrDefault(emptyList()).sortedByDescending { it.taken }
+        val have = try { vale.allFiles(SPACE).also { _files.value = it }.mapTo(HashSet()) { it.path } }
+        catch (e: ValeError) { return@withContext Backup.Stopped(e.userMessage).also { _backup.value = it } }
+        val todo = photos.filter { pathOf(it) !in have }
+        var sent = 0; var failed = 0
+        for ((i, p) in todo.withIndex()) {
+            if (!isActive) break
+            _backup.value = Backup.Working(i, todo.size, 0f)
+            try {
+                val size = sizeOf(p.uri)
+                if (size == null || size > MAX_FILE) { failed++; continue }
+                val mime = app.contentResolver.getType(p.uri) ?: if (p.video) "video/mp4" else "image/jpeg"
+                val details = org.json.JSONObject().put("album", p.bucket.take(200))
+                    .put("width", p.width.coerceIn(0, 100_000)).put("height", p.height.coerceIn(0, 100_000))
+                if (p.taken > 0) details.put("taken_at", Instant.ofEpochMilli(p.taken).toString())
+                if (p.video && p.durationMs > 0) details.put("duration_ms", p.durationMs)
+                val f = vale.upload(SPACE, pathOf(p), mime, size, { app.contentResolver.openInputStream(p.uri)!! }, { k ->
+                    _backup.value = Backup.Working(i, todo.size, k)
+                }, details)
+                _files.value = (_files.value ?: emptyList()) + f
+                sent++
+            } catch (e: ValeError) {
+                when (e.status) {
+                    409 -> {}                                   // already there
+                    401, 413, 0 -> { refresh(); return@withContext Backup.Stopped(e.userMessage).also { _backup.value = it } }
+                    else -> failed++
+                }
+            } catch (e: kotlinx.coroutines.CancellationException) { throw e
+            } catch (e: Exception) { failed++ }
+            onStep(i + 1, todo.size)
+        }
+        refresh()
+        Backup.Finished(sent, failed).also { _backup.value = it }
+    }
+
+    fun stop() { AutoBackup.stopNow(app); job?.cancel(); _backup.value = Backup.Idle }
 
     /** A picture of a Vale photo, about [px] on its long side. The original is fetched once and kept in the cache. */
     suspend fun picture(fileId: String, px: Int): Bitmap? = withContext(Dispatchers.IO) {

@@ -61,10 +61,14 @@ class Vale(private val id: RovianId, private val base: String = BASE) {
      * size before it lists the file. [open] is called twice (once to hash, once to send). 409 means a file is already
      * at that path.
      */
-    suspend fun upload(space: String, path: String, mime: String, size: Long, open: () -> InputStream, onProgress: (Float) -> Unit = {}): ValeFile =
+    suspend fun upload(space: String, path: String, mime: String, size: Long, open: () -> InputStream, onProgress: (Float) -> Unit = {},
+                       details: JSONObject? = null): ValeFile =
         withContext(Dispatchers.IO) {
             val sha = open().use { sha256(it) }
-            val start = call("POST", "files/upload", JSONObject().put("space", space).put("path", path).put("size", size).put("mime", mime).put("sha256", sha))
+            val body = JSONObject().put("space", space).put("path", path).put("size", size).put("mime", mime).put("sha256", sha)
+            // Optional photo details Vale shows and sorts by: taken_at, album, width, height, duration_ms.
+            details?.keys()?.forEach { k -> body.put(k, details.get(k)) }
+            val start = call("POST", "files/upload", body)
             val fileId = start.getString("file_id")
             val uploadUrl = start.getString("upload_url")
             if (!uploadUrl.startsWith("https://")) throw ValeError("Vale sent an unexpected upload address.", 502)

@@ -37,6 +37,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -65,11 +66,16 @@ data class CloudView(
     val backup: Backup,
     val listed: Boolean,
     val message: String?,
+    /** Back up new photos by itself. */
+    val auto: Boolean = true,
+    /** Also on mobile data. */
+    val mobileData: Boolean = false,
 )
 
 /** Vale: back up this phone's photos with your Rovian ID and see the ones from your other devices. */
 @Composable
-fun CloudScreen(v: CloudView, onBack: () -> Unit, onSignIn: () -> Unit, onSignOut: () -> Unit, onBackUp: () -> Unit, onStop: () -> Unit, onOpenElsewhere: () -> Unit) {
+fun CloudScreen(v: CloudView, onBack: () -> Unit, onSignIn: () -> Unit, onSignOut: () -> Unit, onBackUp: () -> Unit, onStop: () -> Unit, onOpenElsewhere: () -> Unit,
+                onAuto: (Boolean) -> Unit = {}, onMobileData: (Boolean) -> Unit = {}) {
     val ctx = LocalContext.current
     Column(Modifier.fillMaxSize().background(Rovian.canvasBrush).verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding().padding(horizontal = 20.dp)) {
         Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -107,6 +113,11 @@ fun CloudScreen(v: CloudView, onBack: () -> Unit, onSignIn: () -> Unit, onSignOu
                 }
                 Storage(v.me)
                 BackupTile(v, onBackUp, onStop)
+                Column(Modifier.fillMaxWidth().clip(Rovian.TileShape).background(Color.White).padding(horizontal = 18.dp, vertical = 6.dp)) {
+                    ToggleRow("Back up automatically", "New photos go to Vale's Capture folder on their own, sorted by month.", v.auto, onAuto)
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(Rovian.Line))
+                    ToggleRow("Use mobile data", if (v.mobileData) "Backs up on Wi-Fi and mobile data." else "Waits for Wi-Fi.", v.mobileData, onMobileData)
+                }
                 if (v.elsewhere > 0) Row(Modifier.fillMaxWidth().clip(Rovian.TileShape).background(Color.White).quietClick(onOpenElsewhere).padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("From your other devices", style = Rovian.small.copy(color = Rovian.Muted))
@@ -160,7 +171,7 @@ private fun BackupTile(v: CloudView, onBackUp: () -> Unit, onStop: () -> Unit) {
         }
         Bar(k)
         val note = when (b) {
-            is Backup.Working -> "Keep Capture open while it backs up. It carries on from here next time."
+            is Backup.Working -> "Carries on if you leave Capture; you'll see its progress in your notifications."
             is Backup.Finished -> if (b.failed > 0) "Sent ${b.sent}. ${b.failed} couldn't be sent; they'll be tried again next time." else if (b.sent > 0) "Sent ${b.sent}." else null
             is Backup.Stopped -> b.message
             Backup.Idle -> null
@@ -191,5 +202,21 @@ private fun SoftPill(text: String, icon: androidx.compose.ui.graphics.vector.Ima
     ) {
         Text(text, style = Rovian.label.copy(color = Rovian.Ink, fontSize = 16.sp))
         if (icon != null) { Spacer(Modifier.width(10.dp)); androidx.compose.material3.Icon(icon, null, tint = Rovian.Ink, modifier = Modifier.size(18.dp)) }
+    }
+}
+
+/** A setting with a pill switch that slides. */
+@Composable
+private fun ToggleRow(title: String, detail: String, on: Boolean, onChange: (Boolean) -> Unit) {
+    val k by animateFloatAsState(if (on) 1f else 0f, spring(dampingRatio = 0.72f, stiffness = 520f), label = "toggle")
+    Row(Modifier.fillMaxWidth().quietClick { onChange(!on) }.padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+            Text(title, style = Rovian.label.copy(color = Rovian.Ink))
+            Text(detail, style = Rovian.small.copy(color = Rovian.Muted))
+        }
+        Box(Modifier.size(width = 52.dp, height = 32.dp).clip(CircleShape)
+            .background(androidx.compose.ui.graphics.lerp(Rovian.Blush, Rovian.Orange, k)).padding(4.dp)) {
+            Box(Modifier.graphicsLayer { translationX = k * 20.dp.toPx() }.size(24.dp).clip(CircleShape).background(Color.White))
+        }
     }
 }

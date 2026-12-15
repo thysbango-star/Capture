@@ -18,6 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
+import com.rovian.capture.account.AutoBackup
 import com.rovian.capture.account.CaptureCloud
 import com.rovian.capture.account.RovianIdError
 import com.rovian.capture.data.LibraryPictures
@@ -50,6 +51,7 @@ class MainActivity : ComponentActivity() {
                 }, authMessage = authMessage, openCloud = openCloud)
             }
         }
+        AutoBackup.sync(this)
         handle(intent)
     }
 
@@ -63,7 +65,7 @@ class MainActivity : ComponentActivity() {
         setIntent(Intent(intent).setData(null))
         openCloud++
         lifecycleScope.launch {
-            authMessage = try { cloud.id.complete(data); cloud.refresh(); null } catch (e: RovianIdError) { e.userMessage }
+            authMessage = try { cloud.id.complete(data); cloud.refresh(); AutoBackup.sync(this@MainActivity); null } catch (e: RovianIdError) { e.userMessage }
         }
     }
 

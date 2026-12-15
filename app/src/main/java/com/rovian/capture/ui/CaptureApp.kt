@@ -68,6 +68,8 @@ fun CaptureApp(photos: List<Photo>?, granted: Boolean, partial: Boolean, clock: 
     val me by cloud.me.collectAsState()
     val backup by cloud.backup.collectAsState()
     val problem by cloud.problem.collectAsState()
+    val auto by cloud.auto.collectAsState()
+    val mobileData by cloud.mobileData.collectAsState()
     var signInProblem by remember { mutableStateOf<String?>(null)}
     val stack = remember { mutableStateListOf<Screen>(Screen.Home) }
     var tab by remember { mutableStateOf(0) }
@@ -139,13 +141,14 @@ fun CaptureApp(photos: List<Photo>?, granted: Boolean, partial: Boolean, clock: 
                 }
             })
             Screen.Cloud -> CloudScreen(
-                CloudView(user, me, photos.size, backedUp, elsewhere.size, backup, valeFiles != null, signInProblem ?: authMessage ?: problem),
+                CloudView(user, me, photos.size, backedUp, elsewhere.size, backup, valeFiles != null, signInProblem ?: authMessage ?: problem, auto, mobileData),
                 onBack = { pop() },
                 onSignIn = { scope.launch { signInProblem = cloud.signIn(ctx) } },
                 onSignOut = { cloud.signOut() },
                 onBackUp = { cloud.backUp(photos) },
                 onStop = { cloud.stop() },
                 onOpenElsewhere = { albums.firstOrNull { it.id == CaptureCloud.VALE_BUCKET }?.let { push(Screen.AlbumOf(it)) } },
+                onAuto = { cloud.setAuto(it) }, onMobileData = { cloud.setMobileData(it) },
             )
             is Screen.Edit -> EditorScreen(s.photo, onBack = { pop() }, onSaved = { toast = it; pop() })
             Screen.WrapStart -> WrapIntro(year, wrap?.highlights?.ifEmpty { null } ?: photos.filter { !it.video }.take(8), wrap, onClose = { pop() },

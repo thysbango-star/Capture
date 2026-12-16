@@ -24,6 +24,7 @@ android {
         if (keystorePath != null) {
             create("capture") {
                 storeFile = file(keystorePath)
+                if (keystorePath.endsWith(".p12")) storeType = "pkcs12"
                 storePassword = System.getenv("CAPTURE_KEY_PASSWORD")
                 keyAlias = System.getenv("CAPTURE_KEY_ALIAS") ?: "capture"
                 keyPassword = System.getenv("CAPTURE_KEY_PASSWORD")

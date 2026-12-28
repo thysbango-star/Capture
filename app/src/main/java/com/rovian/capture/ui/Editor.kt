@@ -272,15 +272,8 @@ private suspend fun saveCopy(ctx: Context, photo: Photo, a: Adjust, lifted: Imag
     Canvas(out).drawBitmap(src, 0f, 0f, Paint(Paint.FILTER_BITMAP_FLAG).apply { colorFilter = ColorMatrixColorFilter(a.matrix()) })
     val png = lifted != null
     val name = photo.name.substringBeforeLast('.').ifBlank { "Capture" } + (if (png) "-subject.png" else "-edit.jpg")
-    val values = ContentValues().apply {
-        put(MediaStore.MediaColumns.DISPLAY_NAME, name)
-        put(MediaStore.MediaColumns.MIME_TYPE, if (png) "image/png" else "image/jpeg")
-        put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Capture")
-        put(MediaStore.MediaColumns.IS_PENDING, 1)
-    }
-    val uri = ctx.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: error("no uri")
-    ctx.contentResolver.openOutputStream(uri)?.use { out.compress(if (png) Bitmap.CompressFormat.PNG else Bitmap.CompressFormat.JPEG, 94, it) }
-    values.clear(); values.put(MediaStore.MediaColumns.IS_PENDING, 0)
-    ctx.contentResolver.update(uri, values, null, null)
+    com.rovian.capture.data.Compat.saveToGallery(ctx, name, if (png) "image/png" else "image/jpeg", Environment.DIRECTORY_PICTURES + "/Capture") {
+        out.compress(if (png) Bitmap.CompressFormat.PNG else Bitmap.CompressFormat.JPEG, 94, it)
+    } ?: error("couldn't save")
     name
 }

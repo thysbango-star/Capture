@@ -4,7 +4,6 @@ import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
-import android.graphics.ImageDecoder
 import android.net.Uri
 import android.provider.MediaStore
 import com.rovian.capture.data.Photo
@@ -137,13 +136,7 @@ class CaptureCloud private constructor(private val app: Context) {
         val f = _files.value?.firstOrNull { it.id == fileId } ?: return@withContext null
         if (!f.mime.startsWith("image/")) return@withContext null
         val file = cached(f) ?: return@withContext null
-        runCatching {
-            ImageDecoder.decodeBitmap(ImageDecoder.createSource(file)) { d, info, _ ->
-                val k = px.toFloat() / maxOf(info.size.width, info.size.height)
-                if (k < 1f) d.setTargetSize((info.size.width * k).toInt().coerceAtLeast(1), (info.size.height * k).toInt().coerceAtLeast(1))
-                d.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
-            }
-        }.getOrNull()
+        runCatching { com.rovian.capture.data.Compat.decode(file, px) }.getOrNull()
     }
 
     /** Copies a Vale photo into this phone's Pictures/Capture folder. */
@@ -151,15 +144,9 @@ class CaptureCloud private constructor(private val app: Context) {
         val f = _files.value?.firstOrNull { it.id == fileId } ?: return@withContext false
         val src = cached(f) ?: return@withContext false
         val video = f.mime.startsWith("video/")
-        val values = ContentValues().apply {
-            put(MediaStore.MediaColumns.DISPLAY_NAME, f.name)
-            put(MediaStore.MediaColumns.MIME_TYPE, f.mime)
-            put(MediaStore.MediaColumns.RELATIVE_PATH, if (video) "Movies/Capture" else "Pictures/Capture")
-        }
-        val into = if (video) MediaStore.Video.Media.EXTERNAL_CONTENT_URI else MediaStore.Images.Media.EXTERNAL_CONTENT_URI
-        val uri = app.contentResolver.insert(into, values) ?: return@withContext false
-        runCatching { app.contentResolver.openOutputStream(uri)!!.use { out -> src.inputStream().use { it.copyTo(out) } } }
-            .onFailure { app.contentResolver.delete(uri, null, null) }.isSuccess
+        com.rovian.capture.data.Compat.saveToGallery(app, f.name, f.mime, if (video) "Movies/Capture" else "Pictures/Capture") { out ->
+            src.inputStream().use { it.copyTo(out) }
+        } != null
     }
 
     private suspend fun cached(f: ValeFile): File? {

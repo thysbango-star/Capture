@@ -3,7 +3,6 @@ package com.rovian.capture.data
 import android.content.ContentUris
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.ImageDecoder
 import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
@@ -131,19 +130,12 @@ class LibraryPictures(private val context: Context) : PictureSource {
         }
         return withContext(Dispatchers.IO) {
             runCatching {
-                val bmp: Bitmap = if (bucket <= 720 || photo.video) context.contentResolver.loadThumbnail(photo.uri, Size(bucket, bucket), null)
+                val bmp: Bitmap = if (bucket <= 720 || photo.video) Compat.thumbnail(context.contentResolver, photo.uri, photo.id, photo.video, bucket)
                 else decode(photo.uri, bucket)
                 bmp.asImageBitmap()
             }.getOrNull()?.also { cache.put(key, it) }
         }
     }
 
-    fun decode(uri: Uri, maxSide: Int): Bitmap =
-        ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, uri)) { d, info, _ ->
-            val s = info.size
-            val k = maxSide.toFloat() / maxOf(s.width, s.height)
-            if (k < 1f) d.setTargetSize((s.width * k).toInt().coerceAtLeast(1), (s.height * k).toInt().coerceAtLeast(1))
-            d.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
-            d.isMutableRequired = true
-        }
+    fun decode(uri: Uri, maxSide: Int): Bitmap = Compat.decode(context.contentResolver, uri, maxSide, mutable = true)
 }

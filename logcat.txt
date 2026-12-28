@@ -1,0 +1,472 @@
+--------- beginning of main
+12-28 04:26:32.030  2757  2757 I dex2oat : dex2oat took 4.399s (6.957s cpu) (threads: 2) arena alloc=207KB (212016B) java alloc=16MB (17610592B) native alloc=24MB (25242440B) free=4MB (4248760B) swap=16MB (16777216B)
+12-28 04:26:32.055  1512  1706 D installd: Applied hard quotas for 10065
+12-28 04:26:32.057  1634  1634 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@30bd7de)
+12-28 04:26:32.057  1634  1662 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@30bd7de)
+12-28 04:26:32.059  1634  1634 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@a0f2c8c)
+12-28 04:26:32.059  1634  1662 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@a0f2c8c)
+12-28 04:26:32.063  1512  1706 E         : Couldn't opendir /data/app/vmdl1427346413.tmp: No such file or directory
+12-28 04:26:32.063  1512  1706 E installd: Failed to delete /data/app/vmdl1427346413.tmp: No such file or directory
+12-28 04:26:32.073  1634  1728 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-28 04:26:32.098  1909  1909 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 04:26:32.103  1909  1909 D ImsResolver: maybeAddedImsService, packageName: com.rovian.capture
+12-28 04:26:32.103  1909  1909 D CarrierConfigLoader: mHandler: 9 phoneId: 0
+12-28 04:26:32.114  2323  2328 I zygote64: Do partial code cache collection, code=26KB, data=28KB
+12-28 04:26:32.114  2323  2328 I zygote64: After code cache collection, code=26KB, data=28KB
+12-28 04:26:32.114  2323  2328 I zygote64: Increasing code cache capacity to 128KB
+12-28 04:26:32.134  2616  2633 I zygote64: Waiting for a blocking GC ProfileSaver
+12-28 04:26:34.579  1634  1728 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-28 04:26:34.582  1634  1728 I chatty  : uid=1000(system) InputReader identical 3 lines
+12-28 04:26:34.587  1634  1728 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-28 04:26:34.588  1909  1909 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 04:26:34.588  1634  1728 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-28 04:26:34.607  1909  1909 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 04:26:34.608  1909  1909 D ImsResolver: maybeAddedImsService, packageName: com.android.messaging
+12-28 04:26:34.627  1909  1909 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 04:26:34.638  1909  1909 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 04:26:34.638  1788  1788 I InputAttributes: InputType.TYPE_NULL is specified
+12-28 04:26:34.640  1634  1662 W ResourceType: No known package when getting value for resource number 0x7f080128
+12-28 04:26:34.640  1634  1662 W ResourceType: No known package when getting value for resource number 0x7f120dcc
+12-28 04:26:34.640  1634  1662 W ResourceType: No known package when getting value for resource number 0x7f080127
+12-28 04:26:34.640  1634  1662 W ResourceType: No known package when getting value for resource number 0x7f1203c5
+12-28 04:26:34.640  1634  1662 W ResourceType: No known package when getting value for resource number 0x7f080126
+12-28 04:26:34.640  1634  1662 W ResourceType: No known package when getting value for resource number 0x7f12084e
+12-28 04:26:34.654  1909  1909 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 04:26:34.669  1909  1909 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 04:26:34.669  1909  1909 D ImsResolver: maybeAddedImsService, packageName: com.android.camera2
+12-28 04:26:34.680  1909  1909 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 04:26:34.680  1909  1909 D ImsResolver: maybeAddedImsService, packageName: com.android.calendar
+12-28 04:26:34.680  1909  1909 D ImsResolver: maybeAddedImsService, packageName: com.android.gallery3d
+12-28 04:26:34.681  1909  1909 D ImsResolver: maybeAddedImsService, packageName: com.android.inputmethod.latin
+12-28 04:26:34.681  1909  1909 D ImsResolver: maybeAddedImsService, packageName: com.android.settings
+12-28 04:26:34.681  1909  1909 D ImsResolver: maybeAddedImsService, packageName: com.android.email
+12-28 04:26:34.713  2323  2323 I zygote64: Deoptimizing void com.android.launcher3.BubbleTextView.applyIconAndLabel(android.graphics.Bitmap, com.android.launcher3.ItemInfo) due to JIT inline cache
+12-28 04:26:34.716  2323  2328 I zygote64: Do partial code cache collection, code=62KB, data=53KB
+12-28 04:26:34.716  2323  2328 I zygote64: After code cache collection, code=60KB, data=51KB
+12-28 04:26:34.716  2323  2328 I zygote64: Increasing code cache capacity to 256KB
+12-28 04:26:36.641  1788  1788 I LatinIME: Timeout waiting for dictionary load
+12-28 04:26:37.626  1634  1662 E memtrack: Couldn't load memtrack module
+12-28 04:26:37.626  1634  1662 W android.os.Debug: failed to get memory consumption info: -1
+--------- beginning of system
+12-28 04:26:34.641  1634  1662 I chatty  : uid=1000(system) android.bg expire 5 lines
+12-28 04:26:34.646  1634  1662 W VoiceInteractionManagerService: no available voice interaction services found for user 0
+12-28 04:26:38.167  1634  1666 E BatteryStatsService: modem info is invalid: ModemActivityInfo{ mTimestamp=0 mSleepTimeMs=0 mIdleTimeMs=0 mTxTimeMs[]=[0, 0, 0, 0, 0] mRxTimeMs=0 mEnergyUsed=0}
+12-28 04:26:38.175  2852  2852 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 04:26:38.195  2852  2852 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 04:26:38.204  2852  2852 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-28 04:26:38.205  2852  2852 W Monkey  : args: [-p, com.rovian.capture, -c, android.intent.category.LAUNCHER, 1]
+12-28 04:26:38.205  2852  2852 W Monkey  :  arg: "-p"
+12-28 04:26:38.206  2852  2852 W Monkey  :  arg: "com.rovian.capture"
+12-28 04:26:38.206  2852  2852 W Monkey  :  arg: "-c"
+12-28 04:26:38.206  2852  2852 W Monkey  :  arg: "android.intent.category.LAUNCHER"
+12-28 04:26:38.206  2852  2852 W Monkey  :  arg: "1"
+12-28 04:26:38.206  2852  2852 W Monkey  : data="com.rovian.capture"
+12-28 04:26:38.207  2852  2852 W Monkey  : data="android.intent.category.LAUNCHER"
+12-28 04:26:38.212  1634  1663 W BroadcastQueue: Skipping deliver [background] BroadcastRecord{ee67a11 u-1 android.net.conn.CONNECTIVITY_CHANGE} to ReceiverList{b795776 2852 (unknown name)/2000/u-1 remote:dc6f69b}: process gone or crashing
+12-28 04:26:38.216  1634  1950 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.rovian.capture/.MainActivity} from uid 2000
+12-28 04:26:38.216  1634  1950 W Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
+12-28 04:26:38.216  1634  1950 W Binder  : java.lang.Throwable
+12-28 04:26:38.216  1634  1950 W Binder  : 	at android.os.BinderProxy.transact(Binder.java:736)
+12-28 04:26:38.216  1634  1950 W Binder  : 	at android.app.IActivityController$Stub$Proxy.activityStarting(IActivityController.java:172)
+12-28 04:26:38.216  1634  1950 W Binder  : 	at com.android.server.am.ActivityStarter.startActivity(ActivityStarter.java:445)
+12-28 04:26:38.216  1634  1950 W Binder  : 	at com.android.server.am.ActivityStarter.startActivityLocked(ActivityStarter.java:273)
+12-28 04:26:38.216  1634  1950 W Binder  : 	at com.android.server.am.ActivityStarter.startActivityMayWait(ActivityStarter.java:827)
+12-28 04:26:38.216  1634  1950 W Binder  : 	at com.android.server.am.ActivityManagerService.startActivityAsUser(ActivityManagerService.java:4497)
+12-28 04:26:38.216  1634  1950 W Binder  : 	at com.android.server.am.ActivityManagerService.startActivity(ActivityManagerService.java:4464)
+12-28 04:26:38.216  1634  1950 W Binder  : 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:121)
+12-28 04:26:38.216  1634  1950 W Binder  : 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+12-28 04:26:38.216  1634  1950 W Binder  : 	at android.os.Binder.execTransact(Binder.java:674)
+12-28 04:26:38.218  1634  1710 W System  : ClassLoader referenced unknown path: 
+12-28 04:26:38.221  2852  2852 I Monkey  : Events injected: 1
+12-28 04:26:38.224  2863  2863 I zygote64: Late-enabling -Xcheck:jni
+12-28 04:26:38.228  2863  2863 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 04:26:38.230  1634  1850 I ActivityManager: Start proc 2863:com.rovian.capture/u0a65 for activity com.rovian.capture/.MainActivity
+12-28 04:26:38.232  2852  2852 I Monkey  : ## Network stats: elapsed time=8ms (0ms mobile, 0ms wifi, 8ms not connected)
+12-28 04:26:38.233  2852  2852 I com.android.commands.monkey: System.exit called, status: 0
+12-28 04:26:38.233  2852  2852 I AndroidRuntime: VM exiting with result code 0.
+12-28 04:26:38.250  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:26:38.256  1634  1710 D         : HostConnection::get() New Host Connection established 0x74d86e173e80, tid 1710
+12-28 04:26:38.270  2323  2402 D EGL_emulation: eglMakeCurrent: 0x74d86e03caa0: ver 3 0 (tinfo 0x74d86e00d620)
+12-28 04:26:38.302  1399  1419 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 04:26:38.304  2863  2885 D OpenGLRenderer: HWUI GL Pipeline
+12-28 04:26:38.379  2863  2863 W zygote64: Class androidx.compose.runtime.snapshots.SnapshotStateList failed lock verification and will run slower.
+12-28 04:26:38.379  2863  2863 W zygote64: Common causes for lock verification issues are non-optimized dex code
+12-28 04:26:38.379  2863  2863 W zygote64: and incorrect proguard optimizations.
+12-28 04:26:38.423  2863  2885 D         : HostConnection::get() New Host Connection established 0x74d877d2aa00, tid 2885
+12-28 04:26:38.423  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:26:38.424  2863  2885 I OpenGLRenderer: Initialized EGL, version 1.4
+12-28 04:26:38.424  2863  2885 D OpenGLRenderer: Swap behavior 1
+12-28 04:26:38.424  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:26:38.426  2863  2885 D EGL_emulation: eglCreateContext: 0x74d877ca72e0: maj 3 min 0 rcv 3
+12-28 04:26:38.426  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:26:38.427  2863  2885 D EGL_emulation: eglMakeCurrent: 0x74d877ca72e0: ver 3 0 (tinfo 0x74d869e2db20)
+12-28 04:26:38.451  2863  2868 I zygote64: Do partial code cache collection, code=30KB, data=22KB
+12-28 04:26:38.452  2863  2868 I zygote64: After code cache collection, code=28KB, data=22KB
+12-28 04:26:38.452  2863  2868 I zygote64: Increasing code cache capacity to 128KB
+12-28 04:26:38.529  2863  2868 I zygote64: Do partial code cache collection, code=60KB, data=49KB
+12-28 04:26:38.529  2863  2868 I zygote64: After code cache collection, code=60KB, data=49KB
+12-28 04:26:38.529  2863  2868 I zygote64: Increasing code cache capacity to 256KB
+12-28 04:26:38.614  2863  2868 I zygote64: Do full code cache collection, code=123KB, data=102KB
+12-28 04:26:38.614  2863  2868 I zygote64: After code cache collection, code=102KB, data=65KB
+12-28 04:26:38.619  2863  2868 I zygote64: Do partial code cache collection, code=103KB, data=76KB
+12-28 04:26:38.619  2863  2868 I zygote64: After code cache collection, code=103KB, data=76KB
+12-28 04:26:38.619  2863  2868 I zygote64: Increasing code cache capacity to 512KB
+12-28 04:26:38.638  2863  2885 D EGL_emulation: eglMakeCurrent: 0x74d877ca72e0: ver 3 0 (tinfo 0x74d869e2db20)
+12-28 04:26:39.098  1634  1670 I ActivityManager: Displayed com.rovian.capture/.MainActivity: +877ms
+12-28 04:26:39.102  2863  2863 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+12-28 04:26:39.132  2863  2868 I zygote64: Compiler allocated 4MB to compile void com.rovian.capture.ui.CaptureAppKt.CaptureApp(java.util.List, boolean, boolean, float, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, java.lang.String, int, androidx.compose.runtime.Composer, int, int)
+12-28 04:26:39.152  2863  2868 I zygote64: Compiler allocated 4MB to compile void com.rovian.capture.ui.CaptureAppKt$CaptureApp$8.invoke(androidx.compose.animation.AnimatedContentScope, com.rovian.capture.ui.Screen, androidx.compose.runtime.Composer, int)
+12-28 04:26:39.367  2863  2868 I zygote64: Do full code cache collection, code=251KB, data=215KB
+12-28 04:26:39.368  2863  2868 I zygote64: After code cache collection, code=203KB, data=171KB
+12-28 04:26:39.621  1634  1850 I ActivityManager: Killing 2135:android.ext.services/u0a11 (adj 906): empty #17
+12-28 04:26:39.786  2863  2868 I zygote64: Do partial code cache collection, code=250KB, data=203KB
+12-28 04:26:39.786  2863  2868 I zygote64: After code cache collection, code=250KB, data=203KB
+12-28 04:26:39.786  2863  2868 I zygote64: Increasing code cache capacity to 1024KB
+12-28 04:26:40.063  2863  2868 I zygote64: Compiler allocated 4MB to compile boolean androidx.compose.runtime.snapshots.SnapshotStateObserver$ObservedScopeMap.recordInvalidation(java.util.Set)
+12-28 04:26:41.723  1634  1785 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-28 04:26:42.043  2863  2868 I zygote64: Do full code cache collection, code=500KB, data=342KB
+12-28 04:26:42.043  2863  2868 I zygote64: After code cache collection, code=441KB, data=304KB
+12-28 04:26:42.479  1634  1663 I ActivityManager: Waited long enough for: ServiceRecord{717a85d u0 com.android.calendar/.alerts.InitAlarmsService}
+12-28 04:26:43.958  2863  2892 D ProfileInstaller: Installing profile for com.rovian.capture
+12-28 04:26:45.128  1634  2302 D AlarmManagerService: Kernel timezone updated to 0 minutes west of GMT
+12-28 04:26:45.129  1634  2302 D AlarmManagerService: Setting time of day to sec=1798432008
+12-28 04:26:48.002  1634  2302 W AlarmManagerService: Unable to set rtc to 1798432008: No such device
+12-28 04:26:48.003  1634  1662 E memtrack: Couldn't load memtrack module
+12-28 04:26:48.003  1634  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-28 04:26:48.003  1634  1634 D ConditionProviders.SCP: onReceive android.intent.action.TIME_SET
+12-28 04:26:48.003  1634  1634 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=6.7&start=23.30&end=10.0&exitAtAlarm=false STATE_FALSE reason=!meetsSchedule
+12-28 04:26:48.004  1634  1634 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5&start=22.0&end=7.0&exitAtAlarm=false STATE_TRUE reason=meetsSchedule
+12-28 04:26:48.004  1634  1634 D ConditionProviders.SCP: Scheduling evaluate for Mon Dec 28 07:00:00 UTC 2026 (1798441200000), in +2h33m11s997ms, now=Mon Dec 28 04:26:48 UTC 2026 (1798432008003)
+12-28 04:26:48.007  2095  2095 I AlarmClock: AlarmInitReceiver android.intent.action.TIME_SET
+12-28 04:26:48.008  2095  2115 I AlarmClock: Fixing alarm instances
+12-28 04:26:48.010  2095  2115 V AlarmClock: AlarmInitReceiver finished
+12-28 04:26:48.012  2095  2095 I DigitalWidgetProvider: onReceive: Intent { act=android.intent.action.TIME_SET flg=0x25200010 cmp=com.android.deskclock/com.android.alarmclock.DigitalAppWidgetProvider }
+12-28 04:26:48.014  1634  1662 I UsageStatsService: Time changed in UsageStats by 2 seconds
+12-28 04:26:48.014  1634  1662 I UsageStatsService: User[0] Flushing usage stats to disk
+12-28 04:26:48.025  1634  1662 I UsageStatsDatabase: Time changed by +2s873ms. files deleted: 0 files moved: 4
+12-28 04:26:48.026  1634  1662 I UsageStatsService: User[0] Rollover scheduled @ 2026-12-29 04:26:25(1798518385985)
+12-28 04:26:48.450  1634  1759 D SntpClient: round trip: 12ms, clock offset: 540ms
+12-28 04:26:51.327  1634  2302 D WificondControl: Scan result ready event
+12-28 04:26:51.334  1634  1763 W WifiConfigManager: Looking up network with invalid networkId -1
+12-28 04:26:51.334  1634  1763 W WifiConfigManager: Looking up network with invalid networkId -1
+12-28 04:26:51.335  1634  1763 D WifiStateMachine: CMD_START_CONNECT sup state UninitializedState my state DisconnectedState nid=0 roam=false
+12-28 04:26:51.335  1530  1530 W wificond: Scan is not started. Ignore abort request
+12-28 04:26:51.335  1634  1763 D SupplicantStaIfaceHal: connectToNetwork "AndroidWifi"NONE
+12-28 04:26:51.335  1634  1763 I SupplicantStaIfaceHal: addSupplicantStaNetwork via HIDL
+12-28 04:26:51.342  1986  1986 I wpa_supplicant: wlan0: SME: Trying to authenticate with 02:00:00:00:01:00 (SSID='AndroidWifi' freq=2447 MHz)
+12-28 04:26:51.345  1691  1691 I hostapd : wlan1: STA 02:00:00:44:55:66 IEEE 802.11: authenticated
+12-28 04:26:51.345  1691  1691 I hostapd : wlan1: STA 02:00:00:44:55:66 IEEE 802.11: authenticated
+12-28 04:26:51.346  1986  1986 I wpa_supplicant: wlan0: Trying to associate with 02:00:00:00:01:00 (SSID='AndroidWifi' freq=2447 MHz)
+12-28 04:26:51.348  1691  1691 I hostapd : wlan1: STA 02:00:00:44:55:66 IEEE 802.11: associated (aid 1)
+12-28 04:26:51.348  1691  1691 I hostapd : wlan1: STA 02:00:00:44:55:66 IEEE 802.11: associated (aid 1)
+12-28 04:26:51.348  1691  1691 I hostapd : wlan1: AP-STA-CONNECTED 02:00:00:44:55:66
+12-28 04:26:51.351  1986  1986 I wpa_supplicant: wlan0: Associated with 02:00:00:00:01:00
+12-28 04:26:51.351  1986  1986 I wpa_supplicant: wlan0: CTRL-EVENT-CONNECTED - Connection to 02:00:00:00:01:00 completed [id=0 id_str=%7B%22configKey%22%3A%22%5C%22AndroidWifi%5C%22NONE%22%2C%22creatorUid%22%3A%22-1%22%7D]
+12-28 04:26:51.352  1986  1986 I wpa_supplicant: wlan0: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
+12-28 04:26:51.353  1634  1763 D ConnectivityService: registerNetworkAgent NetworkAgentInfo{ ni{[type: WIFI[], state: CONNECTING/CONNECTING, reason: (unspecified), extra: "AndroidWifi", failover: false, available: true, roaming: false, metered: false]}  network{101}  nethandle{433808132830}  lp{{LinkAddresses: []  Routes: [] DnsAddresses: [] Domains: null MTU: 0}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps]}  Score{20}  everValidated{false}  lastValidated{false}  created{false} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} }
+12-28 04:26:51.353  1634  1767 D ConnectivityService: NetworkAgentInfo [WIFI () - 101] EVENT_NETWORK_INFO_CHANGED, going from null to CONNECTING
+12-28 04:26:51.397  1634  2904 D DhcpClient: Receive thread started
+12-28 04:26:51.399  1634  2902 D DhcpClient: Broadcasting DHCPDISCOVER
+12-28 04:26:51.399  1634  2904 D DhcpClient: Received packet: 02:00:00:44:55:66 OFFER, ip /192.168.232.2, mask /255.255.248.0, DNS servers: /10.0.2.3 , gateways [/192.168.232.1] lease time 1476526080, domain null
+12-28 04:26:51.399  1634  2902 D DhcpClient: Got pending lease: IP address 192.168.232.2/21 Gateway 192.168.232.1  DNS servers: [ 10.0.2.3 ] Domains  DHCP server /192.168.232.1 Vendor info null lease 1476526080 seconds
+12-28 04:26:51.400  1634  2902 D DhcpClient: Broadcasting DHCPREQUEST ciaddr=0.0.0.0 request=192.168.232.2 serverid=192.168.232.1
+12-28 04:26:51.400  1634  2904 D DhcpClient: Received packet: 02:00:00:44:55:66 ACK: your new IP /192.168.232.2, netmask /255.255.248.0, gateways [/192.168.232.1] DNS servers: /10.0.2.3 , lease time 1476526080
+12-28 04:26:51.400  1634  2902 D DhcpClient: Confirmed lease: IP address 192.168.232.2/21 Gateway 192.168.232.1  DNS servers: [ 10.0.2.3 ] Domains  DHCP server /192.168.232.1 Vendor info null lease 1476526080 seconds
+12-28 04:26:51.401  1524  1587 D CommandListener: Setting iface cfg
+12-28 04:26:51.404  1634  1767 D ConnectivityService: NetworkAgentInfo [WIFI () - 101] EVENT_NETWORK_INFO_CHANGED, going from CONNECTING to CONNECTED
+12-28 04:26:51.404  1634  2902 D DhcpClient: Scheduling renewal in 738263039s
+12-28 04:26:51.404  1634  2902 D DhcpClient: Scheduling rebind in 1291960319s
+12-28 04:26:51.404  1634  2902 D DhcpClient: Scheduling expiry in 1476526079s
+12-28 04:26:51.404  1634  1767 D ConnectivityService: Adding iface wlan0 to network 101
+12-28 04:26:51.408  1634  1767 D ConnectivityService: Setting DNS servers for network 101 to [/10.0.2.3]
+12-28 04:26:51.413  1634  1763 E WifiStateMachine: Did not find remoteAddress {192.168.232.1} in /proc/net/arp
+12-28 04:26:51.415  1634  1763 E WifiStateMachine: Did not find remoteAddress {192.168.232.1} in /proc/net/arp
+12-28 04:26:51.415  1634  1763 D WifiNetworkAgent: NetworkAgent: Received signal strength thresholds: []
+12-28 04:26:51.416  1634  1763 E WifiVendorHal: stopRssiMonitoring(l.2115) failed {.code = ERROR_NOT_AVAILABLE, .description = }
+12-28 04:26:51.416  1634  1777 I GnssLocationProvider: WakeLock acquired by sendMessage(DOWNLOAD_XTRA_DATA, 0, null)
+12-28 04:26:51.416  1634  1777 I GnssLocationProvider: WakeLock acquired by sendMessage(UPDATE_NETWORK_STATE, 0, 101)
+12-28 04:26:51.416  1634  1662 D GnssLocationProvider: handleDownloadXtraData() called when Xtra not supported
+12-28 04:26:51.416  1634  1662 I GnssLocationProvider: WakeLock released by handleMessage(DOWNLOAD_XTRA_DATA, 0, null)
+12-28 04:26:51.417  1634  1662 I GnssLocationProvider: WakeLock released by handleMessage(UPDATE_NETWORK_STATE, 0, 101)
+12-28 04:26:51.420  1634  2905 D NetworkMonitor/NetworkAgentInfo [WIFI () - 101]: PROBE_DNS www.google.com 2ms OK 142.251.154.119,142.251.156.119,142.251.152.119,142.251.153.119,142.251.155.119,142.251.150.119,142.251.157.119,142.251.151.119
+12-28 04:26:51.458  1634  2906 D NetworkMonitor/NetworkAgentInfo [WIFI () - 101]: PROBE_DNS connectivitycheck.gstatic.com 39ms OK 142.251.150.120
+12-28 04:26:51.480  1634  2906 D NetworkMonitor/NetworkAgentInfo [WIFI () - 101]: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=22ms ret=204 request={User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.82 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Mon, 28 Dec 2026 04:26:52 GMT], X-Android-Received-Millis=[1798432011480], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798432011469]}
+12-28 04:26:51.486  1634  2905 D NetworkMonitor/NetworkAgentInfo [WIFI () - 101]: PROBE_HTTPS https://www.google.com/generate_204 time=65ms ret=204 request={User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.82 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Mon, 28 Dec 2026 04:26:52 GMT], X-Android-Received-Millis=[1798432011486], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798432011477]}
+12-28 04:26:51.486  1634  1767 D ConnectivityService: NetworkAgentInfo [WIFI () - 101] validation passed
+12-28 04:26:51.486  1634  1767 D ConnectivityService: Switching to new default network: NetworkAgentInfo{ ni{[type: WIFI[], state: CONNECTED/CONNECTED, reason: (unspecified), extra: "AndroidWifi", failover: false, available: true, roaming: false, metered: false]}  network{101}  nethandle{433808132830}  lp{{InterfaceName: wlan0 LinkAddresses: [fe80::ff:fe44:5566/64,192.168.232.2/21,]  Routes: [fe80::/64 -> :: wlan0,192.168.232.0/21 -> 0.0.0.0 wlan0,0.0.0.0/0 -> 192.168.232.1 wlan0,] DnsAddresses: [10.0.2.3,] Domains: null MTU: 0 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&FOREGROUND LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps SignalStrength: -50]}  Score{57}  everValidated{true}  lastValidated{true}  created{true} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} }
+12-28 04:26:51.490  1524  1587 V IdletimerController: runCmd(/system/bin/ip6tables -w -t raw -A idletimer_raw_PREROUTING -i wlan0 -j IDLETIMER --timeout 15 --label 1 --send_nl_msg 1) res_ipv4=0, res_ipv6=0
+12-28 04:26:51.493  1524  1587 V IdletimerController: runCmd(/system/bin/ip6tables -w -t mangle -A idletimer_mangle_POSTROUTING -o wlan0 -j IDLETIMER --timeout 15 --label 1 --send_nl_msg 1) res_ipv4=0, res_ipv6=0
+12-28 04:26:51.495  1634  1767 D ConnectivityService: Lingering NetworkAgentInfo [MOBILE (LTE) - 100] for 30000ms
+12-28 04:26:51.495  1634  1767 D ConnectivityService: Sending DISCONNECTED broadcast for type 0 NetworkAgentInfo [MOBILE (LTE) - 100] isDefaultNetwork=true
+12-28 04:26:51.495  1634  1767 D ConnectivityService: Sending CONNECTED broadcast for type 1 NetworkAgentInfo [WIFI () - 101] isDefaultNetwork=true
+12-28 04:26:52.358  1524  1587 E Netd    : Error adding route ::/0 -> fe80::ff:fe00:100 wlan0 to table 1003: File exists
+12-28 04:26:53.006  1634  1663 I ActivityManager: Killing 2353:com.android.keychain/1000 (adj 906): empty #17
+12-28 04:26:53.007  1634  1662 E memtrack: Couldn't load memtrack module
+12-28 04:26:53.007  1634  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-28 04:26:53.011  1634  1662 E memtrack: Couldn't load memtrack module
+12-28 04:26:53.011  1634  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-28 04:26:53.015  1634  1662 E memtrack: Couldn't load memtrack module
+12-28 04:26:53.015  1634  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-28 04:26:53.136  1399  1981 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 04:26:53.136  1399  1981 D PermissionCache: checking android.permission.READ_FRAME_BUFFER for uid=2000 => granted (165 us)
+12-28 04:26:53.141  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:26:53.142  2978  2978 D         : HostConnection::get() New Host Connection established 0x7bb72d22f780, tid 2978
+12-28 04:26:53.307  2981  2981 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 04:26:53.329  2981  2981 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 04:26:53.337  2981  2981 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-28 04:26:53.338  2981  2981 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1500.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=49640, downTime=49640, deviceId=0, source=0x1002 }
+12-28 04:26:53.338  1634  1727 I InputDispatcher: Dropping event because there is no touchable window at (540, 1500).
+12-28 04:26:53.338  1634  2302 W InputManager: Input event injection from pid 2981 failed.
+12-28 04:26:53.338  2981  2981 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1500.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=49640, downTime=49640, deviceId=0, source=0x1002 }
+12-28 04:26:53.339  2981  2981 D AndroidRuntime: Shutting down VM
+12-28 04:26:57.371  1399  1981 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 04:26:57.377  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:26:57.378  2993  2993 D         : HostConnection::get() New Host Connection established 0x7598ba62f780, tid 2993
+12-28 04:26:57.545  2996  2996 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 04:26:57.566  2996  2996 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 04:26:57.574  2996  2996 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-28 04:26:57.574  2996  2996 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=53877, downTime=53877, deviceId=-1, source=0x101 }
+12-28 04:26:57.577  2996  2996 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=53877, downTime=53877, deviceId=-1, source=0x101 }
+12-28 04:26:53.338  1634  2302 W InputManager: Input event injection from pid 2981 failed.
+12-28 04:26:57.577  1634  1664 D AutofillManagerService: onBackKeyPressed()
+12-28 04:26:57.580  2996  2996 D AndroidRuntime: Shutting down VM
+12-28 04:26:57.613  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:26:57.614  1399  1419 D         : HostConnection::get() New Host Connection established 0x73e3d7a737e0, tid 1419
+12-28 04:26:57.614  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:26:57.615  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:26:57.627  2323  2402 D EGL_emulation: eglMakeCurrent: 0x74d86e03caa0: ver 3 0 (tinfo 0x74d86e00d620)
+12-28 04:26:57.646  2863  2885 D EGL_emulation: eglMakeCurrent: 0x74d877ca72e0: ver 3 0 (tinfo 0x74d869e2db20)
+12-28 04:26:57.647  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:26:57.654  1807  1835 D         : HostConnection::get() New Host Connection established 0x74d86e039000, tid 1835
+12-28 04:26:57.881  1634  1663 I ActivityManager: Killing 2381:com.android.launcher3:wallpaper_chooser/u0a14 (adj 906): empty #17
+12-28 04:26:57.902  3007  3007 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 04:26:57.909  1634  1850 I ActivityManager: Start proc 3007:com.android.keychain/1000 for service com.android.keychain/.KeyChainService
+12-28 04:26:57.920  1634  2302 I ActivityManager: Killing 2416:com.android.carrierconfig/u0a3 (adj 906): empty #17
+12-28 04:26:58.069  1634  1781 D OpenGLRenderer: HWUI GL Pipeline
+12-28 04:26:58.069  1399  1981 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 04:26:58.070  1634  3025 D         : HostConnection::get() New Host Connection established 0x74d86e1721a0, tid 3025
+12-28 04:26:58.071  1634  3025 I OpenGLRenderer: Initialized EGL, version 1.4
+12-28 04:26:58.071  1634  3025 D OpenGLRenderer: Swap behavior 1
+12-28 04:26:58.072  1634  3025 D EGL_emulation: eglCreateContext: 0x74d858168800: maj 3 min 0 rcv 3
+12-28 04:26:58.072  1634  3025 D EGL_emulation: eglMakeCurrent: 0x74d858168800: ver 3 0 (tinfo 0x74d858165f80)
+12-28 04:27:00.001  1634  1662 E memtrack: Couldn't load memtrack module
+12-28 04:27:00.001  1634  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-28 04:27:00.006  1634  1662 E memtrack: Couldn't load memtrack module
+12-28 04:27:00.006  1634  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-28 04:27:00.009  1634  1662 E memtrack: Couldn't load memtrack module
+12-28 04:27:00.009  1634  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-28 04:27:00.014  1634  1662 E memtrack: Couldn't load memtrack module
+12-28 04:27:00.014  1634  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-28 04:27:00.358  2656  2695 D InitAlarmsService: Clearing and rescheduling alarms.
+12-28 04:27:00.362  1634  2302 I ActivityManager: Killing 2548:com.android.quicksearchbox/u0a54 (adj 906): empty #17
+12-28 04:27:00.363  1634  1662 E memtrack: Couldn't load memtrack module
+12-28 04:27:00.363  1634  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-28 04:27:00.623  1399  1981 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 04:27:00.628  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:00.629  3028  3028 D         : HostConnection::get() New Host Connection established 0x775e1e02f780, tid 3028
+12-28 04:27:00.741  3031  3031 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 04:27:00.762  3031  3031 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 04:27:00.770  3031  3031 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-28 04:27:00.770  3031  3031 W Monkey  : args: [-p, com.rovian.capture, -c, android.intent.category.LAUNCHER, 1]
+12-28 04:27:00.771  3031  3031 W Monkey  :  arg: "-p"
+12-28 04:27:00.771  3031  3031 W Monkey  :  arg: "com.rovian.capture"
+12-28 04:27:00.771  3031  3031 W Monkey  :  arg: "-c"
+12-28 04:27:00.771  3031  3031 W Monkey  :  arg: "android.intent.category.LAUNCHER"
+12-28 04:27:00.772  3031  3031 W Monkey  :  arg: "1"
+12-28 04:27:00.772  3031  3031 W Monkey  : data="com.rovian.capture"
+12-28 04:27:00.772  3031  3031 W Monkey  : data="android.intent.category.LAUNCHER"
+12-28 04:27:00.778  1634  1663 W BroadcastQueue: Skipping deliver [background] BroadcastRecord{1fd08ff u-1 android.net.conn.CONNECTIVITY_CHANGE} to ReceiverList{5b4b6cc 3031 (unknown name)/2000/u-1 remote:17ea459}: process gone or crashing
+12-28 04:27:00.782  1634  2337 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.rovian.capture/.MainActivity} from uid 2000
+12-28 04:27:00.783  1634  2337 W Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
+12-28 04:27:00.783  1634  2337 W Binder  : java.lang.Throwable
+12-28 04:27:00.783  1634  2337 W Binder  : 	at android.os.BinderProxy.transact(Binder.java:736)
+12-28 04:27:00.783  1634  2337 W Binder  : 	at android.app.IActivityController$Stub$Proxy.activityStarting(IActivityController.java:172)
+12-28 04:27:00.783  1634  2337 W Binder  : 	at com.android.server.am.ActivityStarter.startActivity(ActivityStarter.java:445)
+12-28 04:27:00.783  1634  2337 W Binder  : 	at com.android.server.am.ActivityStarter.startActivityLocked(ActivityStarter.java:273)
+12-28 04:27:00.783  1634  2337 W Binder  : 	at com.android.server.am.ActivityStarter.startActivityMayWait(ActivityStarter.java:827)
+12-28 04:27:00.783  1634  2337 W Binder  : 	at com.android.server.am.ActivityManagerService.startActivityAsUser(ActivityManagerService.java:4497)
+12-28 04:27:00.783  1634  2337 W Binder  : 	at com.android.server.am.ActivityManagerService.startActivity(ActivityManagerService.java:4464)
+12-28 04:27:00.783  1634  2337 W Binder  : 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:121)
+12-28 04:27:00.783  1634  2337 W Binder  : 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+12-28 04:27:00.783  1634  2337 W Binder  : 	at android.os.Binder.execTransact(Binder.java:674)
+12-28 04:27:00.791  3031  3031 I Monkey  : Events injected: 1
+12-28 04:27:00.795  3031  3031 I Monkey  : ## Network stats: elapsed time=13ms (0ms mobile, 0ms wifi, 13ms not connected)
+12-28 04:27:00.795  3031  3031 I com.android.commands.monkey: System.exit called, status: 0
+12-28 04:27:00.795  3031  3031 I AndroidRuntime: VM exiting with result code 0.
+12-28 04:27:00.798  1634  1662 E memtrack: Couldn't load memtrack module
+12-28 04:27:00.798  1634  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-28 04:27:00.804  1634  1662 E memtrack: Couldn't load memtrack module
+12-28 04:27:00.804  1634  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-28 04:27:00.809  1634  1662 E memtrack: Couldn't load memtrack module
+12-28 04:27:00.809  1634  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-28 04:27:00.812  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:00.820  1634  1662 E memtrack: Couldn't load memtrack module
+12-28 04:27:00.820  1634  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-28 04:27:00.824  1634  1662 E memtrack: Couldn't load memtrack module
+12-28 04:27:00.824  1634  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-28 04:27:00.828  2323  2402 W OpenGLRenderer: Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+12-28 04:27:00.830  2323  2402 D EGL_emulation: eglMakeCurrent: 0x74d86e03caa0: ver 3 0 (tinfo 0x74d86e00d620)
+12-28 04:27:00.842  2863  2868 I zygote64: Do partial code cache collection, code=498KB, data=368KB
+12-28 04:27:00.843  2863  2868 I zygote64: After code cache collection, code=498KB, data=369KB
+12-28 04:27:00.843  2863  2868 I zygote64: Increasing code cache capacity to 2MB
+12-28 04:27:00.860  2863  2868 I zygote64: Compiler allocated 6MB to compile void com.rovian.capture.ui.AlbumsKt$AlbumsScreen$2$1$1.invoke(androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridItemScope, androidx.compose.runtime.Composer, int)
+12-28 04:27:00.866  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:00.866  1389  1389 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-28 04:27:00.867  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:00.885  1634  1662 E memtrack: Couldn't load memtrack module
+12-28 04:27:00.885  1634  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-28 04:27:00.900  2863  2885 D EGL_emulation: eglMakeCurrent: 0x74d877ca72e0: ver 3 0 (tinfo 0x74d869e2db20)
+12-28 04:27:00.906  1634  1670 I ActivityManager: Displayed com.rovian.capture/.MainActivity: +115ms
+12-28 04:27:01.408  1634  1763 W AlarmManager: Unrecognized alarm listener com.android.server.wifi.WifiConfigStore$1@a649f41
+12-28 04:27:01.411  1634  1763 D WifiConfigStore: Writing to stores completed in 3 ms.
+12-28 04:27:01.900  1634  1785 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-28 04:27:02.379  1634  1666 E BatteryStatsService: modem info is invalid: ModemActivityInfo{ mTimestamp=0 mSleepTimeMs=0 mIdleTimeMs=0 mTxTimeMs[]=[0, 0, 0, 0, 0] mRxTimeMs=0 mEnergyUsed=0}
+12-28 04:27:05.362  1634  1662 E memtrack: Couldn't load memtrack module
+12-28 04:27:05.362  1634  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-28 04:27:05.826  1399  1981 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 04:27:05.831  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:05.832  3047  3047 D         : HostConnection::get() New Host Connection established 0x79c3f2e2f780, tid 3047
+12-28 04:27:05.937  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:05.941  1634  1664 W LocalDisplayAdapter: Unable to find color mode 0, ignoring request.
+12-28 04:27:05.945  1634  1728 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-28 04:27:05.945  1634  1728 I InputReader: Device reconfigured: id=0, name='qwerty2', size 320x640, orientation 1, mode 1, display id 0
+12-28 04:27:05.946  1634  1664 I ActivityManager: Config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw320dp w640dp h296dp 160dpi nrml long land finger -keyb/v/h tball/v appBounds=Rect(0, 0 - 640, 320) s.8}
+12-28 04:27:05.947  1634  1664 I ActivityManager: Override config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw320dp w640dp h296dp 160dpi nrml long land finger -keyb/v/h tball/v appBounds=Rect(0, 0 - 640, 320) s.8} for displayId=0
+12-28 04:27:05.964  2863  2885 D EGL_emulation: eglMakeCurrent: 0x74d877ca72e0: ver 3 0 (tinfo 0x74d869e2db20)
+12-28 04:27:05.975  1807  1807 D StatusBar: disable<e i a s b h r c s q >
+12-28 04:27:06.007  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:06.008  1389  1389 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-28 04:27:06.008  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:06.062  1807  2060 D EGL_emulation: eglMakeCurrent: 0x74d869fc8a80: ver 3 0 (tinfo 0x74d869f28d60)
+12-28 04:27:06.064  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 65536
+12-28 04:27:06.076  1807  2060 D EGL_emulation: eglMakeCurrent: 0x74d869fc8a80: ver 3 0 (tinfo 0x74d869f28d60)
+12-28 04:27:06.080  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 65536
+12-28 04:27:06.080  2863  2885 D EGL_emulation: eglMakeCurrent: 0x74d877ca72e0: ver 3 0 (tinfo 0x74d869e2db20)
+12-28 04:27:06.089  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 65536
+12-28 04:27:06.096  1634  1710 I WindowManager: Screen frozen for +160ms due to Window{120ca31 u0 StatusBar}
+12-28 04:27:08.120  1634  1670 I zygote64: Explicit concurrent copying GC freed 64551(3MB) AllocSpace objects, 19(412KB) LOS objects, 42% free, 5MB/8MB, paused 404us total 10.088ms
+12-28 04:27:08.121  1634  1642 D         : HostConnection::get() New Host Connection established 0x74d869e243a0, tid 1642
+12-28 04:27:10.963  1399  1419 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 04:27:10.968  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:10.968  3062  3062 D         : HostConnection::get() New Host Connection established 0x722bf242f780, tid 3062
+12-28 04:27:11.064  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:11.067  1634  1664 W LocalDisplayAdapter: Unable to find color mode 0, ignoring request.
+12-28 04:27:11.078  1634  1728 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-28 04:27:11.078  1634  1728 I InputReader: Device reconfigured: id=0, name='qwerty2', size 320x640, orientation 0, mode 1, display id 0
+12-28 04:27:11.079  1634  1664 I ActivityManager: Config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw320dp w320dp h616dp 160dpi nrml long port finger -keyb/v/h tball/v appBounds=Rect(0, 0 - 320, 640) s.9}
+12-28 04:27:11.079  1634  1664 I ActivityManager: Override config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw320dp w320dp h616dp 160dpi nrml long port finger -keyb/v/h tball/v appBounds=Rect(0, 0 - 320, 640) s.9} for displayId=0
+12-28 04:27:11.085  2863  2885 D EGL_emulation: eglMakeCurrent: 0x74d877ca72e0: ver 3 0 (tinfo 0x74d869e2db20)
+12-28 04:27:11.113  1807  2060 D EGL_emulation: eglMakeCurrent: 0x74d869fc8a80: ver 3 0 (tinfo 0x74d869f28d60)
+12-28 04:27:11.116  1807  1807 D StatusBar: disable<e i a s b h r c s q >
+12-28 04:27:11.117  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 32768
+12-28 04:27:11.119  1807  2060 D EGL_emulation: eglMakeCurrent: 0x74d869fc8a80: ver 3 0 (tinfo 0x74d869f28d60)
+12-28 04:27:11.125  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 32768
+12-28 04:27:11.141  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 32768
+12-28 04:27:11.147  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:11.149  1389  1389 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-28 04:27:11.150  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:11.163  1634  1662 E memtrack: Couldn't load memtrack module
+12-28 04:27:11.165  1634  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-28 04:27:11.216  2863  2885 D EGL_emulation: eglMakeCurrent: 0x74d877ca72e0: ver 3 0 (tinfo 0x74d869e2db20)
+12-28 04:27:11.227  1634  1662 E memtrack: Couldn't load memtrack module
+12-28 04:27:11.227  1634  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-28 04:27:11.229  1634  1710 I WindowManager: Screen frozen for +167ms due to Window{3c34d48 u0 com.rovian.capture/com.rovian.capture.MainActivity}
+12-28 04:27:11.260  2863  2868 I zygote64: Compiler allocated 6MB to compile androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridMeasureResult androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridMeasureKt.measure(androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridMeasureContext, int, int[], int[], boolean)
+12-28 04:27:11.327  1634  1945 D WificondControl: Scan result ready event
+12-28 04:27:13.248  1634  1670 I zygote64: Explicit concurrent copying GC freed 8804(744KB) AllocSpace objects, 3(60KB) LOS objects, 42% free, 5MB/8MB, paused 392us total 8.808ms
+12-28 04:27:15.091  1399  1981 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 04:27:15.096  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:15.097  3072  3072 D         : HostConnection::get() New Host Connection established 0x773a0e42f780, tid 3072
+12-28 04:27:15.192  1634  1945 I ActivityManager: Force stopping com.rovian.capture appid=10065 user=0: from pid 3077
+12-28 04:27:15.192  1634  1945 I ActivityManager: Killing 2863:com.rovian.capture/u0a65 (adj 0): stop com.rovian.capture
+12-28 04:27:15.195  1634  1945 W ActivityManager: Force removing ActivityRecord{edc73b8 u0 com.rovian.capture/.MainActivity t6}: app died, no saved state
+12-28 04:27:15.196  1634  1945 I WindowManager: Failed to capture screenshot of Token{76f8591 ActivityRecord{edc73b8 u0 com.rovian.capture/.MainActivity t6 f}} appWin=Window{3c34d48 u0 com.rovian.capture/com.rovian.capture.MainActivity} drawState=4
+12-28 04:27:15.203  1634  1662 E memtrack: Couldn't load memtrack module
+12-28 04:27:15.203  1634  1662 W android.os.Debug: failed to get memory consumption info: -1
+12-28 04:27:15.208  1909  1909 D CarrierSvcBindHelper: No carrier app for: 0
+12-28 04:27:15.230  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:15.235  1634  1945 W InputMethodManagerService: Got RemoteException sending setActive(false) notification to pid 2863 uid 10065
+12-28 04:27:15.250  1634  1670 W ActivityManager: setHasOverlayUi called on unknown pid: 2863
+12-28 04:27:15.232  1389  1389 I chatty  : uid=1000(system) allocator@2.0-s identical 2 lines
+12-28 04:27:15.246  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:15.251  2323  2402 D EGL_emulation: eglMakeCurrent: 0x74d86e03caa0: ver 3 0 (tinfo 0x74d86e00d620)
+12-28 04:27:15.258  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:15.266  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:15.323  3081  3081 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 04:27:15.353  3081  3081 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 04:27:15.366  3081  3081 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-28 04:27:15.367  3081  3081 W Monkey  : args: [-p, com.rovian.capture, -c, android.intent.category.LAUNCHER, 1]
+12-28 04:27:15.367  3081  3081 W Monkey  :  arg: "-p"
+12-28 04:27:15.367  3081  3081 W Monkey  :  arg: "com.rovian.capture"
+12-28 04:27:15.368  3081  3081 W Monkey  :  arg: "-c"
+12-28 04:27:15.368  3081  3081 W Monkey  :  arg: "android.intent.category.LAUNCHER"
+12-28 04:27:15.368  3081  3081 W Monkey  :  arg: "1"
+12-28 04:27:15.368  3081  3081 W Monkey  : data="com.rovian.capture"
+12-28 04:27:15.368  3081  3081 W Monkey  : data="android.intent.category.LAUNCHER"
+12-28 04:27:15.374  1634  1663 W BroadcastQueue: Skipping deliver [background] BroadcastRecord{b90ab8d u-1 android.net.conn.CONNECTIVITY_CHANGE} to ReceiverList{cec3142 3081 (unknown name)/2000/u-1 remote:92814b7}: process gone or crashing
+12-28 04:27:15.387  1634  2306 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.rovian.capture/.MainActivity} from uid 2000
+12-28 04:27:15.387  1634  2306 W Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
+12-28 04:27:15.387  1634  2306 W Binder  : java.lang.Throwable
+12-28 04:27:15.387  1634  2306 W Binder  : 	at android.os.BinderProxy.transact(Binder.java:736)
+12-28 04:27:15.387  1634  2306 W Binder  : 	at android.app.IActivityController$Stub$Proxy.activityStarting(IActivityController.java:172)
+12-28 04:27:15.387  1634  2306 W Binder  : 	at com.android.server.am.ActivityStarter.startActivity(ActivityStarter.java:445)
+12-28 04:27:15.387  1634  2306 W Binder  : 	at com.android.server.am.ActivityStarter.startActivityLocked(ActivityStarter.java:273)
+12-28 04:27:15.387  1634  2306 W Binder  : 	at com.android.server.am.ActivityStarter.startActivityMayWait(ActivityStarter.java:827)
+12-28 04:27:15.387  1634  2306 W Binder  : 	at com.android.server.am.ActivityManagerService.startActivityAsUser(ActivityManagerService.java:4497)
+12-28 04:27:15.387  1634  2306 W Binder  : 	at com.android.server.am.ActivityManagerService.startActivity(ActivityManagerService.java:4464)
+12-28 04:27:15.387  1634  2306 W Binder  : 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:121)
+12-28 04:27:15.387  1634  2306 W Binder  : 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2935)
+12-28 04:27:15.387  1634  2306 W Binder  : 	at android.os.Binder.execTransact(Binder.java:674)
+12-28 04:27:15.391  3081  3081 I Monkey  : Events injected: 1
+12-28 04:27:15.395  3092  3092 I zygote64: Late-enabling -Xcheck:jni
+12-28 04:27:15.400  3092  3092 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-28 04:27:15.402  1634  3083 I ActivityManager: Start proc 3092:com.rovian.capture/u0a65 for activity com.rovian.capture/.MainActivity
+12-28 04:27:15.412  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:15.416  3081  3081 I Monkey  : ## Network stats: elapsed time=22ms (0ms mobile, 0ms wifi, 22ms not connected)
+12-28 04:27:15.420  3081  3081 I com.android.commands.monkey: System.exit called, status: 0
+12-28 04:27:15.420  3081  3081 I AndroidRuntime: VM exiting with result code 0.
+12-28 04:27:15.429  2323  2402 D EGL_emulation: eglMakeCurrent: 0x74d86e03caa0: ver 3 0 (tinfo 0x74d86e00d620)
+12-28 04:27:15.479  1399  1720 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 04:27:15.480  3092  3113 D OpenGLRenderer: HWUI GL Pipeline
+12-28 04:27:15.561  3092  3092 W zygote64: Class androidx.compose.runtime.snapshots.SnapshotStateList failed lock verification and will run slower.
+12-28 04:27:15.561  3092  3092 W zygote64: Common causes for lock verification issues are non-optimized dex code
+12-28 04:27:15.561  3092  3092 W zygote64: and incorrect proguard optimizations.
+12-28 04:27:15.603  3092  3097 I zygote64: Do partial code cache collection, code=30KB, data=19KB
+12-28 04:27:15.603  3092  3097 I zygote64: After code cache collection, code=27KB, data=18KB
+12-28 04:27:15.603  3092  3097 I zygote64: Increasing code cache capacity to 128KB
+12-28 04:27:15.609  3092  3113 D         : HostConnection::get() New Host Connection established 0x74d877d2aa00, tid 3113
+12-28 04:27:15.610  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:15.611  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:15.611  3092  3113 I OpenGLRenderer: Initialized EGL, version 1.4
+12-28 04:27:15.611  3092  3113 D OpenGLRenderer: Swap behavior 1
+12-28 04:27:15.612  3092  3113 D EGL_emulation: eglCreateContext: 0x74d877ca72e0: maj 3 min 0 rcv 3
+12-28 04:27:15.612  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:15.613  3092  3113 D EGL_emulation: eglMakeCurrent: 0x74d877ca72e0: ver 3 0 (tinfo 0x74d869e2dc60)
+12-28 04:27:15.722  3092  3097 I zygote64: Do partial code cache collection, code=60KB, data=48KB
+12-28 04:27:15.722  3092  3097 I zygote64: After code cache collection, code=60KB, data=48KB
+12-28 04:27:15.722  3092  3097 I zygote64: Increasing code cache capacity to 256KB
+12-28 04:27:15.802  3092  3097 I zygote64: Do full code cache collection, code=124KB, data=104KB
+12-28 04:27:15.802  3092  3097 I zygote64: After code cache collection, code=102KB, data=65KB
+12-28 04:27:15.807  3092  3097 I zygote64: Do partial code cache collection, code=102KB, data=74KB
+12-28 04:27:15.808  3092  3097 I zygote64: After code cache collection, code=102KB, data=74KB
+12-28 04:27:15.808  3092  3097 I zygote64: Increasing code cache capacity to 512KB
+12-28 04:27:15.816  3092  3113 D EGL_emulation: eglMakeCurrent: 0x74d877ca72e0: ver 3 0 (tinfo 0x74d869e2dc60)
+12-28 04:27:16.250  1634  1670 I ActivityManager: Displayed com.rovian.capture/.MainActivity: +857ms
+12-28 04:27:16.254  3092  3092 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+12-28 04:27:16.272  2323  2402 W OpenGLRenderer: Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+12-28 04:27:16.289  3092  3097 I zygote64: Compiler allocated 4MB to compile void com.rovian.capture.ui.CaptureAppKt.CaptureApp(java.util.List, boolean, boolean, float, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, java.lang.String, int, androidx.compose.runtime.Composer, int, int)
+12-28 04:27:16.305  3092  3097 I zygote64: Compiler allocated 4MB to compile void com.rovian.capture.ui.CaptureAppKt$CaptureApp$8.invoke(androidx.compose.animation.AnimatedContentScope, com.rovian.capture.ui.Screen, androidx.compose.runtime.Composer, int)
+12-28 04:27:16.517  3092  3097 I zygote64: Do full code cache collection, code=251KB, data=213KB
+12-28 04:27:16.517  3092  3097 I zygote64: After code cache collection, code=204KB, data=171KB
+12-28 04:27:16.931  3092  3097 I zygote64: Do partial code cache collection, code=249KB, data=203KB
+12-28 04:27:16.931  3092  3097 I zygote64: After code cache collection, code=249KB, data=203KB
+12-28 04:27:16.931  3092  3097 I zygote64: Increasing code cache capacity to 1024KB
+12-28 04:27:17.204  3092  3097 I zygote64: Compiler allocated 4MB to compile boolean androidx.compose.runtime.snapshots.SnapshotStateObserver$ObservedScopeMap.recordInvalidation(java.util.Set)
+12-28 04:27:19.163  3092  3097 I zygote64: Do full code cache collection, code=501KB, data=341KB
+12-28 04:27:19.163  3092  3097 I zygote64: After code cache collection, code=442KB, data=304KB
+12-28 04:27:19.199  1634  1785 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-28 04:27:21.460  3092  3121 D ProfileInstaller: Installing profile for com.rovian.capture
+12-28 04:27:21.486  1634  1767 D ConnectivityService: handleLingerComplete for NetworkAgentInfo [MOBILE (LTE) - 100]
+12-28 04:27:25.455  1399  1720 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-28 04:27:25.460  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 823296
+12-28 04:27:25.460  3126  3126 D         : HostConnection::get() New Host Connection established 0x710aae02f780, tid 3126
